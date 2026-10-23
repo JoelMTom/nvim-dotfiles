@@ -131,17 +131,63 @@ return {
         callback = function(event)
           local opts = { buffer = event.buf }
 
-          vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = opts.buffer, desc = "Preview "})
+          vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = opts.buffer, desc = "Preview " })
           vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = opts.buffer, desc = "Goto Definition(LSP)" })
           vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = opts.buffer, desc = "Goto Declaration(LSP)" })
-          vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buffer = opts.buffer, desc = "Goto Implementation(LSP)" })
-          vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { buffer = opts.buffer, desc = "Goto Type Definition(LSP)" })
+          vim.keymap.set("n", "gi", vim.lsp.buf.implementation,
+            { buffer = opts.buffer, desc = "Goto Implementation(LSP)" })
+          vim.keymap.set("n", "gt", vim.lsp.buf.type_definition,
+            { buffer = opts.buffer, desc = "Goto Type Definition(LSP)" })
           vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = opts.buffer, desc = "Goto References(LSP)" })
           vim.keymap.set("n", "gs", vim.lsp.buf.signature_help, { buffer = opts.buffer, desc = "Signature Help(LSP)" })
-          vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, { buffer = opts.buffer, desc = "Rename variable under cursor(LSP)" })
+          vim.keymap.set("n", "<F2>", vim.lsp.buf.rename,
+            { buffer = opts.buffer, desc = "Rename variable under cursor(LSP)" })
           vim.keymap.set({ "n", "x" }, "<F3>", vim.lsp.buf.format, { buffer = opts.buffer, desc = "Format file(LSP)" })
           vim.keymap.set("n", "<F4>", vim.lsp.buf.code_action, { buffer = opts.buffer, desc = "Code Actions(LSP)" })
+
+          vim.lsp.config("jdtls", {
+            init_options = {
+              extendedClientCapabilities = {
+                actionableRuntimeNotificationSupport = true,
+                advancedExtractRefactoringSupport = true,
+                advancedGenerateAccessorsSupport = true,
+                advancedIntroduceParameterRefactoringSupport = true,
+                advancedOrganizeImportsSupport = true,
+                advancedUpgradeGradleSupport = true,
+                classFileContentsSupport = true,
+                clientDocumentSymbolProvider = false,
+                clientHoverProvider = false,
+                executeClientCommandSupport = true,
+                extractInterfaceSupport = true,
+                generateConstructorsPromptSupport = true,
+                generateDelegateMethodsPromptSupport = true,
+                generateToStringPromptSupport = true,
+                gradleChecksumWrapperPromptSupport = true,
+                hashCodeEqualsPromptSupport = true,
+                inferSelectionSupport = {
+                  'extractConstant',
+                  'extractField',
+                  'extractInterface',
+                  'extractMethod',
+                  'extractVariableAllOccurrence',
+                  'extractVariable',
+                },
+                moveRefactoringSupport = true,
+                onCompletionItemSelectedCommand = 'editor.action.triggerParameterHints',
+                overrideMethodsPromptSupport = true,
+              },
+            },
+            settings = {
+              java = {
+              }
+            }
+
+          })
+
+          vim.lsp.enable("jdtls")
+
         end,
+
       })
 
       -- For border on floating window (globally)
