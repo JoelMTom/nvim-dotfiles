@@ -7,13 +7,20 @@ local opts = {
 }
 
 return {
-  "folke/tokyonight.nvim",
-  lazy = false,
-  priority = 1000,
-  opts = function(_, _)
-    vim.schedule(function()
-      vim.cmd([[ colorscheme tokyonight-night ]])
-    end)
-    return opts
-  end,
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = opts,
+  },
+  {
+    "nyoom-engineering/oxocarbon.nvim",
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    "EdenEast/nightfox.nvim",
+    lazy = false,
+    priority = 1000,
+  },
 }

@@ -15,7 +15,7 @@ return {
   },
   opts = {
     win = {
-      border = "single",
+      border = "rounded",
     },
   },
 }

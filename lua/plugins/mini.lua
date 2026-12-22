@@ -38,12 +38,12 @@ return {
       },
     }
   },
-  {
-    'echasnovski/mini.jump2d',
-    version = false,
-    event = { "BufReadPre", "BufNewFile" },
-    opts = {}
-  },
+  -- {
+  --   'echasnovski/mini.jump2d',
+  --   version = false,
+  --   event = { "BufReadPre", "BufNewFile" },
+  --   opts = {}
+  -- },
   {
     'echasnovski/mini.indentscope',
     version = false,
