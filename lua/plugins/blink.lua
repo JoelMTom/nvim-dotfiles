@@ -68,5 +68,35 @@ return {
   config = function(_, opts)
     require("blink.cmp").setup(opts)
     vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
+
+    local function set_transparent_hl(group, source)
+      local hl = vim.api.nvim_get_hl(0, { name = source, link = false })
+      vim.api.nvim_set_hl(0, group, {
+        fg = hl.fg,
+        bg = "NONE",
+        sp = hl.sp,
+        bold = hl.bold,
+        italic = hl.italic,
+        underline = hl.underline,
+      })
+    end
+
+    local function apply_transparent_highlights()
+      set_transparent_hl("BlinkCmpMenu", "Pmenu")
+      set_transparent_hl("BlinkCmpMenuBorder", "Pmenu")
+      set_transparent_hl("BlinkCmpDoc", "NormalFloat")
+      set_transparent_hl("BlinkCmpDocBorder", "NormalFloat")
+      set_transparent_hl("BlinkCmpDocSeparator", "NormalFloat")
+      set_transparent_hl("BlinkCmpSignatureHelp", "NormalFloat")
+      set_transparent_hl("BlinkCmpSignatureHelpBorder", "NormalFloat")
+    end
+
+    apply_transparent_highlights()
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("BlinkCmpTransparent", { clear = true }),
+      callback = function()
+        vim.schedule(apply_transparent_highlights)
+      end,
+    })
   end,
 }

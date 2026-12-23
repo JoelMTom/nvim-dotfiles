@@ -52,7 +52,7 @@ local lualine_config = {
     lualine_z = {}
   },
   tabline = {},
-  extensions = {}
+  extensions = { "lazy" }
 }
 
 

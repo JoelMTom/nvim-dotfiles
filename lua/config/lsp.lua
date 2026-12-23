@@ -139,13 +139,24 @@ vim.lsp.config("lua_ls", {
 })
 
 -- jdtls
+local function jdtls_java()
+  local javas = vim.fn.glob("/usr/lib/jvm/java-*/bin/java", false, true)
+  table.sort(javas, function(a, b)
+    local va = tonumber(a:match("java%-(%d+)")) or 0
+    local vb = tonumber(b:match("java%-(%d+)")) or 0
+    return va > vb
+  end)
+  return javas[1] or "java"
+end
+
 local function jdtls_cmd(dispatchers, config)
   local data_dir = vim.fn.stdpath("cache") .. "/jdtls/workspace"
   if config.root_dir then
     data_dir = data_dir .. "/" .. vim.fn.fnamemodify(config.root_dir, ":p:h:t")
   end
 
-  local cmd = { "jdtls", "-data", data_dir }
+  local jdtls = vim.fn.executable("/usr/bin/jdtls") == 1 and "/usr/bin/jdtls" or "jdtls"
+  local cmd = { jdtls, "-data", data_dir, "--java-executable", jdtls_java() }
   for arg in string.gmatch(os.getenv("JDTLS_JVM_ARGS") or "", "%S+") do
     table.insert(cmd, "--jvm-arg=" .. arg)
   end
