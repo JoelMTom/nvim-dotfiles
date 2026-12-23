@@ -1,5 +1,3 @@
-vim.opt.signcolumn = "yes"
-
 -- LSP diagnostics
 vim.diagnostic.config({
   signs = {

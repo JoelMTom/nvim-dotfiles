@@ -18,7 +18,7 @@ opts.hlsearch = false
 opts.number = true
 opts.relativenumber = true
 opts.colorcolumn = "130"
--- opts.signcolumn = "yes"
+opts.signcolumn = "yes"
 opts.cmdheight = 1
 opts.scrolloff = 10
 
@@ -30,7 +30,6 @@ opts.backup = false
 opts.undofile = true
 opts.backspace = "indent,eol,start"
 opts.clipboard:append("unnamedplus")
-opts.modifiable = true
 
 --windows
 opts.winborder = "rounded"

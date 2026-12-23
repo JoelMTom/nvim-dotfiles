@@ -55,7 +55,8 @@ return {
             "<leader>fd",
             function()
                 require("telescope.builtin").fd()
-            end
+            end,
+            desc = "Telescope fd",
         }
     },
     config = function()
