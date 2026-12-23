@@ -27,6 +27,48 @@ local function rounded_borders()
   end
 end
 
+local ui_highlights = {
+  NormalFloat = "Normal",
+  FloatNormal = "Normal",
+  FloatBorder = "NormalFloat",
+  FloatTitle = "Title",
+  FloatFooter = "FloatTitle",
+  FloatShadow = "NormalFloat",
+  FloatShadowThrough = "NormalFloat",
+  Pmenu = "Normal",
+  TelescopeNormal = "NormalFloat",
+  TelescopeBorder = "FloatBorder",
+  TelescopeTitle = "FloatTitle",
+  NoicePopup = "NormalFloat",
+  NoicePopupBorder = "FloatBorder",
+  NoicePopupmenu = "Pmenu",
+  NoicePopupmenuBorder = "FloatBorder",
+  NoiceCmdlinePopup = "NormalFloat",
+  NoiceCmdlinePopupBorder = "FloatBorder",
+  NoiceCmdlinePopupTitle = "FloatTitle",
+  NoiceCmdlinePopupBorderSearch = "FloatBorder",
+  NoiceConfirm = "NormalFloat",
+  NoiceConfirmBorder = "FloatBorder",
+  StatusLine = "Normal",
+  StatusLineNC = "Normal",
+  StatusLineTerm = "Normal",
+  StatusLineTermNC = "Normal",
+  lualine_c_normal = "Normal",
+  lualine_x_normal = "Normal",
+}
+
+local function apply_transparent_highlights()
+  for group, fallback in pairs(ui_highlights) do
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    if next(hl) == nil then
+      local fb = vim.api.nvim_get_hl(0, { name = fallback, link = false })
+      hl = { fg = fb.fg }
+    end
+    hl.bg = "NONE"
+    vim.api.nvim_set_hl(0, group, hl)
+  end
+end
+
 function M.apply()
   local name = M.read()
   local schemes = {
@@ -43,6 +85,7 @@ function M.apply()
   end
   vim.g.current_theme = name
   rounded_borders()
+  apply_transparent_highlights()
 end
 
 function M.start()
@@ -68,6 +111,12 @@ function M.start()
       apply()
     end
   end))
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("ConfigThemeTransparent", { clear = true }),
+    callback = function()
+      vim.schedule(apply_transparent_highlights)
+    end,
+  })
   vim.api.nvim_create_autocmd("VimLeavePre", {
     once = true,
     callback = function()
